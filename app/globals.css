@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --graphite: #12151a;
+  --graphite-lift: #1a1e26;
+  --steel: #e6e9ed;
+  --ice: #f7f8fa;
+  --ink: #12151a;
+  --amber: #c24f32;
+  --amber-deep: #9a3a26;
+  --hairline: rgb(255 255 255 / 0.08);
+  --hairline-ink: rgb(18 21 26 / 0.12);
+  --page: var(--graphite);
+  --fg: var(--steel);
+}
+
+@theme inline {
+  --color-graphite: var(--graphite);
+  --color-graphite-lift: var(--graphite-lift);
+  --color-steel: var(--steel);
+  --color-ice: var(--ice);
+  --color-ink: var(--ink);
+  --color-amber: var(--amber);
+  --color-amber-deep: var(--amber-deep);
+  --color-hairline: var(--hairline);
+  --color-hairline-ink: var(--hairline-ink);
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-source);
+  --font-data: var(--font-plex);
+}
+
+html {
+  background: var(--graphite);
+  color: var(--steel);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100%;
+  background: var(--graphite);
+  color: var(--steel);
+  font-family: var(--font-source), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--graphite);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--amber);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--amber) var(--graphite-lift);
+}
+
+.font-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-stretch: extra-condensed;
+  font-variation-settings: "wdth" 75;
+}
+
+.font-data {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.measure {
+  max-width: 70ch;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+#enquire {
+  scroll-margin-bottom: 5.5rem;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes ticker-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker-x 48s linear infinite;
+  will-change: transform;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    will-change: auto;
+  }
+}
